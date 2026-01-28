@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sayuri</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Opening Screen -->
+    <section class="opening-screen" id="opening">
+        <div class="opening-content">
+            <h1 class="fade-in">Happy Birthday, Sayuri.</h1>
+            <p class="subtext fade-in-delay">This is a small corner of the internet where our story lives.</p>
+            <button class="start-button fade-in-delay-2" onclick="startReading()">Start reading 🤍</button>
+        </div>
+        <div class="floating-hearts"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="letter-content" id="mainContent">
+        
+        <!-- Section 1: The Beginning -->
+        <section class="letter-section fade-section">
+            <div class="text-content">
+                <p class="letter-text">
+                    We met when we were in 10th — just kids, really. I remember those days like they're playing on a loop somewhere in the back of my mind. We didn't know what we were doing. Hell, we still don't most of the time.
+                </p>
+                <p class="letter-text">
+                    But somewhere along the way, between the chaos and the quiet moments, we ended up raising each other. We learned who we were together, through everything — the messy parts, the beautiful parts, and all the in-between.
+                </p>
+            </div>
+            
+            <div class="photo-collage collage-1">
+                <div class="photo-grid">
+                    <div class="photo photo-1" style="background-image: url('images/image.png')"></div>
+                    <div class="photo photo-2" style="background-image: url('images/image__7_.png')"></div>
+                    <div class="photo photo-3" style="background-image: url('images/image__2_.png')"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Growing Together -->
+        <section class="letter-section fade-section">
+            <div class="photo-collage collage-2">
+                <div class="photo-grid masonry">
+                    <div class="photo photo-4" style="background-image: url('images/IMG-20251003-WA0032.jpg')"></div>
+                    <div class="photo photo-5" style="background-image: url('images/IMG-20251003-WA0026.jpg')"></div>
+                </div>
+            </div>
+
+            <div class="text-content">
+                <p class="letter-text">
+                    You know what's crazy? I can't remember a version of myself that doesn't include you. We've been doing this for so long that you're woven into every part of who I am. The good days, the terrible ones, the days where nothing makes sense — you've been there for all of it.
+                </p>
+                <p class="letter-text">
+                    We've watched each other stumble and fall and get back up. We've celebrated the wins and survived the losses. And somehow, through it all, we never let go of each other.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Memory Section -->
+        <section class="letter-section fade-section interactive-section">
+            <div class="text-content centered">
+                <button class="memory-button" onclick="revealMemory(1)">A moment I'll never forget 🤍</button>
+            </div>
+
+            <div class="hidden-memory" id="memory1">
+                <div class="photo-collage collage-3">
+                    <div class="photo-grid scattered">
+                        <div class="photo photo-6" style="background-image: url('images/IMG-20251003-WA0023.jpg')"></div>
+                        <div class="photo photo-7" style="background-image: url('images/IMG-20251003-WA0021.jpg')"></div>
+                        <div class="photo photo-8" style="background-image: url('images/image__5_.png')"></div>
+                    </div>
+                </div>
+                <div class="text-content">
+                    <p class="letter-text">
+                        Every time I look at you, I'm reminded that we chose this. We chose each other when we were too young to understand what that meant. And every day since then, we've kept choosing each other.
+                    </p>
+                    <p class="letter-text">
+                        That's the thing about us — we're not perfect, and we've never pretended to be. But we're real. And that's worth more than anything.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Promise -->
+        <section class="letter-section fade-section">
+            <div class="text-content">
+                <p class="letter-text emphasis">
+                    No matter how fucked things get, I'd rather let the world go to hell than be without you.
+                </p>
+                <p class="letter-text">
+                    You're the one person who gets it — who gets me. The good, the bad, the weird, the broken parts I don't show anyone else. You've seen all of it and you're still here. That means everything to me.
+                </p>
+            </div>
+
+            <div class="photo-collage collage-4">
+                <div class="photo-grid overlap">
+                    <div class="photo photo-9" style="background-image: url('images/IMG20250131170453.jpg')"></div>
+                    <div class="photo photo-10" style="background-image: url('images/IMG20250131172720_01.jpg')"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Memory Section 2 -->
+        <section class="letter-section fade-section interactive-section">
+            <div class="text-content centered">
+                <button class="memory-button" onclick="revealMemory(2)">Another memory 🤍</button>
+            </div>
+
+            <div class="hidden-memory" id="memory2">
+                <div class="photo-collage collage-5">
+                    <div class="photo-grid">
+                        <div class="photo photo-11" style="background-image: url('images/image__1_.png')"></div>
+                        <div class="photo photo-12" style="background-image: url('images/image__3_.png')"></div>
+                        <div class="photo photo-13" style="background-image: url('images/image__6_.png')"></div>
+                    </div>
+                </div>
+                <div class="text-content">
+                    <p class="letter-text">
+                        There are a thousand little moments I carry with me. The way you laugh at something stupid I said. The comfortable silence when we're just existing in the same space. The way it feels like coming home every time I'm with you.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Safe Place -->
+        <section class="letter-section fade-section">
+            <div class="photo-collage collage-6">
+                <div class="photo-grid single-focus">
+                    <div class="photo photo-14" style="background-image: url('images/image__4_.png')"></div>
+                </div>
+            </div>
+
+            <div class="text-content">
+                <p class="letter-text emphasis">
+                    You are my safest place.
+                </p>
+                <p class="letter-text">
+                    In a world that constantly feels like it's falling apart, you're the constant. You're the person I want to talk to when everything goes right and when everything goes wrong. You're home.
+                </p>
+                <p class="letter-text">
+                    I don't know what I did to deserve you, but I'm grateful every single day that I get to do this life thing with you by my side.
+                </p>
+            </div>
+        </section>
+
+        <!-- Final Section -->
+        <section class="letter-section final-section fade-section">
+            <div class="final-collage">
+                <div class="photo-grid final-grid">
+                    <div class="photo photo-15" style="background-image: url('images/IMG-20251003-WA0026.jpg')"></div>
+                    <div class="photo photo-16" style="background-image: url('images/IMG20250131170453.jpg')"></div>
+                    <div class="photo photo-17" style="background-image: url('images/image__5_.png')"></div>
+                    <div class="photo photo-18" style="background-image: url('images/image__1_.png')"></div>
+                </div>
+            </div>
+
+            <div class="text-content final-text">
+                <h2 class="big-text">I love you.</h2>
+                <p class="letter-text final-message">
+                    Happy Birthday, Sayuri.<br>
+                    Thank you for growing up with me.<br>
+                    Thank you for staying.<br>
+                    Thank you for being you.
+                </p>
+                <p class="letter-text signature">
+                    — Always yours
+                </p>
+            </div>
+        </section>
+
+        <div class="ending-hearts"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

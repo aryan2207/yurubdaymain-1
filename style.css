@@ -1,0 +1,538 @@
+/* ===========================
+   RESET & BASE STYLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Georgia', 'Palatino', serif;
+    background: linear-gradient(135deg, #fef9f3 0%, #fef5ed 100%);
+    color: #4a4a4a;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   OPENING SCREEN
+   =========================== */
+.opening-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(135deg, #fff5f0 0%, #ffe8e0 100%);
+}
+
+.opening-content {
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.opening-content h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    color: #8b6f5c;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.subtext {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: #a08878;
+    margin-bottom: 3rem;
+    font-style: italic;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.start-button {
+    background: linear-gradient(135deg, #d4a59a 0%, #c9958a 100%);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(212, 165, 154, 0.3);
+    font-family: inherit;
+}
+
+.start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(212, 165, 154, 0.4);
+    background: linear-gradient(135deg, #c9958a 0%, #d4a59a 100%);
+}
+
+/* ===========================
+   ANIMATIONS - OPENING
+   =========================== */
+.fade-in {
+    animation: fadeIn 1.5s ease forwards;
+    opacity: 0;
+}
+
+.fade-in-delay {
+    animation: fadeIn 1.5s ease 0.5s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-2 {
+    animation: fadeIn 1.5s ease 1s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   FLOATING HEARTS
+   =========================== */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-hearts::before,
+.floating-hearts::after {
+    content: '♡';
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(212, 165, 154, 0.3);
+    animation: float 15s infinite ease-in-out;
+}
+
+.floating-hearts::before {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.floating-hearts::after {
+    right: 20%;
+    animation-delay: 7s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-20vh) rotate(180deg);
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.2;
+    }
+}
+
+/* ===========================
+   MAIN CONTENT
+   =========================== */
+.letter-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+    padding: 4rem 0;
+}
+
+.letter-content.active {
+    display: block;
+    opacity: 1;
+}
+
+.letter-section {
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+    padding: 0 2rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.letter-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
+   TEXT CONTENT
+   =========================== */
+.text-content {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+}
+
+.text-content.centered {
+    text-align: center;
+}
+
+.letter-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 2;
+    color: #5a5a5a;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.letter-text.emphasis {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: #8b6f5c;
+    text-align: center;
+    font-weight: 300;
+    padding: 2rem 0;
+}
+
+/* ===========================
+   PHOTO COLLAGES
+   =========================== */
+.photo-collage {
+    margin: 4rem auto;
+    max-width: 900px;
+}
+
+.photo-grid {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+/* Grid Layout - 3 columns */
+.collage-1 .photo-grid,
+.collage-3 .photo-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Masonry Layout - 2 columns */
+.photo-grid.masonry {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Scattered Layout - 3 uneven */
+.photo-grid.scattered {
+    grid-template-columns: 1fr 1.2fr 0.9fr;
+}
+
+/* Overlap Layout */
+.photo-grid.overlap {
+    position: relative;
+    grid-template-columns: 1fr;
+    height: 450px;
+}
+
+.overlap .photo {
+    position: absolute;
+}
+
+.overlap .photo-9 {
+    width: 60%;
+    height: 350px;
+    left: 0;
+    top: 0;
+    z-index: 2;
+}
+
+.overlap .photo-10 {
+    width: 55%;
+    height: 320px;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+/* Single Focus Layout */
+.photo-grid.single-focus {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ===========================
+   PHOTO STYLING
+   =========================== */
+.photo {
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    min-height: 280px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add subtle rotation to some photos */
+.photo-1 { transform: rotate(-2deg); }
+.photo-3 { transform: rotate(2deg); }
+.photo-6 { transform: rotate(-1.5deg); }
+.photo-8 { transform: rotate(1.5deg); }
+
+/* Hover effects */
+.photo:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    filter: brightness(1.05);
+}
+
+/* Soft border overlay */
+.photo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+/* ===========================
+   INTERACTIVE MEMORY SECTIONS
+   =========================== */
+.memory-button {
+    background: rgba(212, 165, 154, 0.2);
+    border: 2px solid #d4a59a;
+    color: #8b6f5c;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    margin: 2rem 0;
+}
+
+.memory-button:hover {
+    background: #d4a59a;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212, 165, 154, 0.3);
+}
+
+.hidden-memory {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+.hidden-memory.revealed {
+    max-height: 2000px;
+    opacity: 1;
+    margin-top: 3rem;
+}
+
+/* ===========================
+   FINAL SECTION
+   =========================== */
+.final-section {
+    margin-bottom: 4rem;
+}
+
+.final-collage .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.final-grid .photo {
+    min-height: 250px;
+}
+
+.final-text {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.big-text {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 300;
+    color: #8b6f5c;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+}
+
+.final-message {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    line-height: 2.2;
+    color: #6a6a6a;
+    margin-bottom: 2rem;
+}
+
+.signature {
+    font-style: italic;
+    color: #a08878;
+    font-size: 1.3rem;
+    margin-top: 3rem;
+}
+
+/* ===========================
+   ENDING HEARTS
+   =========================== */
+.ending-hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.ending-hearts.active {
+    opacity: 1;
+}
+
+.ending-hearts::before,
+.ending-hearts::after {
+    content: '♡';
+    position: absolute;
+    font-size: 3rem;
+    color: rgba(212, 165, 154, 0.4);
+    animation: floatUp 8s ease-in-out;
+}
+
+.ending-hearts::before {
+    left: 30%;
+    top: 100%;
+}
+
+.ending-hearts::after {
+    right: 30%;
+    top: 100%;
+    animation-delay: 1s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 768px) {
+    .letter-section {
+        margin-bottom: 4rem;
+        padding: 0 1.5rem;
+    }
+    
+    .photo-grid.scattered {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-grid.masonry {
+        grid-template-columns: 1fr;
+    }
+    
+    .overlap .photo-9,
+    .overlap .photo-10 {
+        position: relative;
+        width: 100% !important;
+        height: 300px;
+        margin-bottom: 1rem;
+    }
+    
+    .photo-grid.overlap {
+        height: auto;
+    }
+    
+    .final-collage .photo-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo {
+        min-height: 250px;
+    }
+    
+    .letter-text {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .opening-content {
+        padding: 1rem;
+    }
+    
+    .start-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .letter-section {
+        padding: 0 1rem;
+    }
+    
+    .photo {
+        min-height: 220px;
+    }
+}
+
+/* ===========================
+   FADE SECTION ON SCROLL
+   =========================== */
+.fade-section {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+button:focus,
+a:focus {
+    outline: 3px solid #d4a59a;
+    outline-offset: 4px;
+}
